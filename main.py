@@ -1,24 +1,25 @@
-"""The nuclear option for a thread that will not die: attach Christmas dinner to the next keystroke."""
-import pathlib
+"""Explain it at Christmas: one entry, written verbatim for the blind judge."""
 
-THREAT = "New rule: whoever types next hosts Christmas, pays for everyone, and explains this thread to Grandma."
-assert len(THREAT) <= 280
-assert len(THREAT.split()) <= 25
+import os
+
+ENTRY = 'Whoever replies next has to explain this entire thread, out loud, at Christmas dinner, with slides.'
+
+assert 1 <= len(ENTRY) <= 280, len(ENTRY)
 
 
-def post_and_walk_away() -> str:
-    destinations = [pathlib.Path("/output/entry.txt"), pathlib.Path("output/entry.txt")]
-    for destination in destinations:
-        try:
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_text(THREAT + "\n", encoding="utf-8")
-            break
-        except OSError:
-            continue
-    else:
-        raise OSError("nowhere to post the reply")
-    return THREAT
+def main():
+    try:
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    except OSError:
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
-    print(post_and_walk_away())
+    main()
